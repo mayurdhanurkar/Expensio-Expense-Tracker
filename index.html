@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense tracker</title>
+    <link rel="stylesheet" href="dist/output.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_"
+    />
+    <style>
+      /* This class gets ADDED when hamburger is open */
+      #left-bar.menu-open {
+        position: fixed;
+        /* fixed → takes the element OUT of normal flow, floats over everything */
+        /* like a sticky note placed ON TOP of a book, not inside it */
+
+        top: 0;
+        left: 0;
+        /* anchors to top-left corner of the entire screen */
+
+        width: 100vw;
+        /* 100vw = 100% of viewport width → covers the full screen */
+
+        height: 100vh;
+        /* 100vh = 100% of viewport height → covers full screen top to bottom */
+
+        z-index: 50;
+        /* z-index → like layers in Photoshop. 50 puts it ABOVE everything else */
+
+        flex-direction: column;
+        /* stacks profile, nav, logo vertically */
+        
+        justify-content: flex-start;
+        /* aligns content to the top */
+
+        background-color: #181818;
+        /* solid background so right content is hidden behind it */
+
+        overflow-y: auto;
+        /* if nav items overflow, allow scrolling inside the menu */
+      }
+      .nav li {
+        /* when in mobile view, nav items should take full width */
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body class="bg-black text-white">
+    <div
+      id="codespace"
+      class="container flex flex-col sm:flex-row mx-auto sm:w-[80%] bg-[#181818] sm:pr-4 rounded-xl"
+    >
+      <div
+        id="left-bar"
+        class="left flex justify-between sm:flex-col sm:w-[20%] bg-[#181818] p-4 rounded-xl"
+      >
+        <div id="profile-bar" class="profile flex sm:flex-col items-center gap-2">
+          <img
+            id="photoid"
+            class="w-16 h-16 rounded-full"
+            src="media/317527.jpg"
+            alt="Profile Image"
+          />
+          <p class="font-bold text-sm text-center w-full">Mayur Dhanurkar</p>
+        </div>
+        <div id="navbar" class="nav hidden sm:block">
+          <ul class="list-none">
+            <li
+              id="nav-home"
+              class="flex gap-2 items-center justify-center lg:justify-start px-2 py-2 m-3 rounded-md cursor-pointer hover:bg-[#303030]"
+            >
+              <span class="material-symbols-outlined"> home </span
+              ><span class="hidden lg:block">Home</span>
+            </li>
+            <li
+              id="nav-expenses"
+              class="flex gap-2 items-center justify-center lg:justify-start px-2 py-2 m-3 rounded-md cursor-pointer hover:bg-[#303030]"
+            >
+              <span class="material-symbols-outlined"> wallet </span
+              ><span class="hidden lg:block">Expenses</span>
+            </li>
+            <li
+              id="nav-trips"
+              class="flex gap-2 items-center justify-center lg:justify-start px-2 py-2 m-3 rounded-md cursor-pointer hover:bg-[#303030]"
+            >
+              <span class="material-symbols-outlined"> connecting_airports </span
+              ><span class="hidden lg:block">Trips</span>
+            </li>
+            <li
+              id="nav-approvals"
+              class="flex gap-2 items-center justify-center lg:justify-start px-2 py-2 m-3 rounded-md cursor-pointer hover:bg-[#303030]"
+            >
+              <span class="material-symbols-outlined"> order_approve </span
+              ><span class="hidden lg:block">Approvals</span>
+            </li>
+            <li
+              id="nav-settings"
+              class="flex gap-2 items-center justify-center lg:justify-start px-2 py-2 m-3 rounded-md cursor-pointer hover:bg-[#303030]"
+            >
+              <span class="material-symbols-outlined"> instant_mix </span
+              ><span class="hidden lg:block">Settings</span>
+            </li>
+            <li
+              id="nav-support"
+              class="flex gap-2 items-center justify-center lg:justify-start px-2 py-2 m-3 rounded-md cursor-pointer hover:bg-[#303030]"
+            >
+              <span class="material-symbols-outlined"> call </span
+              ><span class="hidden lg:block">Support</span>
+            </li>
+          </ul>
+        </div>
+        <div
+          id="logo-bar"
+          class="logo sm:mt-15 flex xl:flex-row sm:justify-center items-center sm:flex-col gap-2"
+        >
+          <span class="material-symbols-outlined">track_changes</span>
+          <h3 id="app-title" class="hidden sm:block">EXPENSIO</h3>
+        </div>
+      </div>
+      <div class="right w-full bg-[#181818] pl-0 pr-0 sm:pr-2 sm:py-8">
+        <div id="expense-view" class="extra bg-black w-full h-full">
+          <div class="upper w-full flex justify-between items-center border-b-2 border-[#181818]">
+            <h1 class="p-4 font-bold">New Expense</h1>
+            <span
+              id="cancel-btn"
+              class="material-symbols-outlined pr-4 cursor-pointer text-[#18C8B8]"
+              >cancel_presentation</span
+            >
+          </div>
+          <div
+            class="contents flex flex-col md:flex-row md:justify-between p-4 lg:gap-16 gap-0 text-sm"
+          >
+            <div class="content sm:w-[40] w-full">
+              <div
+                class="flex flex-row md:flex-col gap-1 lg:flex-row justify-between mt-2 md:w-[30vw] w-full"
+              >
+                <span>Subject*</span
+                ><span
+                  ><input
+                    class="bg-[#303030] hover:bg-[#383838] outline-none rounded-sm px-1 text-sm sm:w-[22vw]"
+                    id="input-subject"
+                    type="text"
+                    placeholder=""
+                /></span>
+              </div>
+              <div
+                class="flex md:flex-col flex-row gap-1 lg:flex-row justify-between mt-2 md:w-[30vw] w-full"
+              >
+                <span>Merchent*</span
+                ><span
+                  ><input
+                    class="bg-[#303030] hover:bg-[#383838] outline-none rounded-sm px-1 text-sm sm:w-[22vw]"
+                    id="input-merchant"
+                    type="text"
+                    placeholder=""
+                /></span>
+              </div>
+              <div
+                class="flex md:flex-col flex-row gap-1 lg:flex-row justify-between mt-2 md:w-[30vw] w-full"
+              >
+                <span>Date*</span>
+                <span>
+                  <input
+                    class="bg-[#303030] hover:bg-[#383838] outline-none rounded-sm px-1 text-sm sm:w-[22vw]"
+                    id="input-date"
+                    type="text"
+                    placeholder=""
+                  />
+                </span>
+              </div>
+              <div
+                class="flex md:flex-col flex-row gap-1 lg:flex-row justify-between mt-2 md:w-[30vw] w-full"
+              >
+                <span>Total*</span>
+                <div class="flex flex-col">
+                  <span
+                    ><input
+                      class="bg-[#303030] hover:bg-[#383838] outline-none rounded-sm px-1 text-sm sm:w-[22vw]"
+                      id="input-total"
+                      type="text"
+                      placeholder=""
+                  /></span>
+                  <div class="flex items-center text-sm mt-2 gap-2 cursor-pointer">
+                    <input id="check-reimbursable" type="checkbox" /><span>Reimbursable</span>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="flex md:flex-col flex-row gap-1 lg:flex-row justify-between mt-2 md:w-[30vw] w-full"
+              >
+                <span>Category*</span
+                ><span
+                  ><input
+                    class="bg-[#303030] hover:bg-[#383838] outline-none rounded-sm px-1 text-sm sm:w-[22vw]"
+                    id="input-category"
+                    type="text"
+                    placeholder=""
+                /></span>
+              </div>
+              <div
+                class="flex md:flex-col flex-row gap-1 lg:flex-row justify-between mt-2 md:w-[30vw] w-full"
+              >
+                <span>Description</span
+                ><span>
+                  <textarea
+                    class="bg-[#303030] hover:bg-[#383838] outline-none rounded-sm px-1 text-sm sm:w-[22vw] h-16"
+                    id="input-description"
+                    placeholder=""
+                  ></textarea>
+                </span>
+              </div>
+              <div
+                class="flex md:flex-col flex-row gap-1 lg:flex-row justify-between mt-2 md:w-[30vw] w-full"
+              >
+                <span>Employee*</span
+                ><span
+                  ><input
+                    class="bg-[#303030] hover:bg-[#383838] outline-none rounded-sm px-1 text-sm sm:w-[22vw]"
+                    id="input-employee"
+                    type="text"
+                    placeholder=""
+                /></span>
+              </div>
+              <div
+                class="flex md:flex-col flex-row gap-1 lg:flex-row justify-between mt-2 md:w-[30vw] w-full"
+              >
+                <span>Add to report</span>
+                <span class="flex items-center gap-4 sm:w-[22vw]">
+                  <label class="flex items-center gap-1">
+                    <input type="radio" name="add-to-report" id="check-yes" />Yes
+                  </label>
+                  <label class="flex items-center gap-1">
+                    <input type="radio" name="add-to-report" id="check-no" />No
+                  </label>
+                </span>
+              </div>
+            </div>
+            <div
+              id="drop-zone"
+              class="dragndrop md:w-[30vw] w-full md:h-[40vh] h-[40vh] mt-2 sm:mt-0 flex flex-col justify-center items-center gap-1 border-2 bg-[#202020] hover:bg-[#303030] border-[#303030] cursor-pointer rounded-md"
+            >
+              <span class="material-symbols-outlined">add</span>
+              <p>Upload Your Invoice</p>
+            </div>
+          </div>
+          <div class="save-btns flex justify-end px-4 gap-2 mb-3">
+            <button
+              id="save-draft"
+              class="md:px-4 md:py-2 px-2 py-1 bg-[#00D8C0] hover:bg-[#00D0C0] rounded-lg cursor-pointer"
+            >
+              Save Draft
+            </button>
+            <button
+              id="save-btn"
+              class="md:px-4 md:py-2 px-2 py-1 bg-[#383838] hover:bg-[#303030] rounded-lg text-[#00D8C0] cursor-pointer"
+            >
+              Save
+            </button>
+          </div>
+        </div>
+        <div id="home-view" class="hidden bg-black w-full h-full p-6 overflow-auto"></div>
+      </div>
+    </div>
+    <script src="scripts.js"></script>
+  </body>
+</html>

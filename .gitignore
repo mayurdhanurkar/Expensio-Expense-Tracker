@@ -1,0 +1,11 @@
+# Dependencies — never push this, it's huge (50,000+ files)
+node_modules/
+
+# Tailwind build output — GitHub doesn't need this
+dist/
+
+# Mac system file — not needed
+.DS_Store
+
+# Windows system file — not needed
+Thumbs.db
